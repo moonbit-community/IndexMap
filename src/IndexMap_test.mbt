@@ -131,7 +131,7 @@ test "iteri" {
 
 ///|
 test "iter" {
-  let buf = StringBuilder(size_hint=20)
+  let buf = StringBuilder(capacity=20)
   let map = @IndexMap.of([(1, "one"), (2, "two"), (3, "three")])
   map
   .iter()
@@ -153,7 +153,7 @@ test "iter" {
 
 ///|
 test "iter2" {
-  let buf = StringBuilder(size_hint=20)
+  let buf = StringBuilder(capacity=20)
   let map = @IndexMap.of([(1, "one"), (2, "two"), (3, "three")])
   for k, v in map {
     buf.write_string("[\{k}-\{v}]")
@@ -773,10 +773,11 @@ test "reverse_with_small_size" {
 
 ///|
 // 创建自定义键类型
+#derive(Eq, Debug)
 struct TestKey {
   id : Int32
   value : Int32
-} derive(Eq, Debug)
+}
 
 ///|
 impl Hash for TestKey with fn hash_combine(self, hasher) {

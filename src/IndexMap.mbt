@@ -513,7 +513,8 @@ pub impl[K : @quickcheck.Arbitrary + Hash + Eq, V : @quickcheck.Arbitrary] @quic
 }
 
 ///|
-priv struct MyString(String) derive(Eq)
+#derive(Eq)
+priv struct MyString(String)
 
 ///|
 impl Hash for MyString with fn hash(self) {
@@ -790,7 +791,7 @@ fn[K : Show, V : Show] T::debug_entries(self : T[K, V]) -> String {
 /// inspect(pairs[1], content="(2, \"two\")")
 pub fn[K, V] T::iter(self : T[K, V]) -> Iter[(K, V)] {
   let mut current = self.core.head
-  Iter::new(fn() {
+  Iter(fn() {
     if current == -1 {
       None
     } else {
@@ -820,15 +821,17 @@ pub fn[K, V] T::iter(self : T[K, V]) -> Iter[(K, V)] {
 /// inspect(sum, content="3")
 pub fn[K, V] T::iter2(self : T[K, V]) -> Iter2[K, V] {
   let mut current = self.core.head
-  Iter2::new(fn() {
-    if current == -1 {
-      None
-    } else {
-      let entry = self.core.entries[current]
-      current = entry.next
-      Some((entry.key, entry.value))
-    }
-  })
+  Iter2(
+    Iter(fn() {
+      if current == -1 {
+        None
+      } else {
+        let entry = self.core.entries[current]
+        current = entry.next
+        Some((entry.key, entry.value))
+      }
+    }),
+  )
 }
 
 ///|
